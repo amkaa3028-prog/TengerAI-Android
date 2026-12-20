@@ -1,0 +1,14 @@
+.gradle/
+build/
+.idea/
+local.properties
+*.jks
+*.keystore
+*.pem
+.env*
+.venv/
+*.pyc
+__pycache__/
+stop.flag
+Backup/
+APK/

@@ -1,0 +1,65 @@
+<!doctype html><html lang="mn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'">
+<title>Тэнгэр AI</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0 auto;max-width:720px;color:var(--ink);background:var(--bg);font:16px/1.48 system-ui,sans-serif;--bg:#070a12;--box:#101625;--up:#182136;--ink:#f8fafc;--mut:#a5b6d1;--line:#243047;--blue:#79b5ff;color-scheme:dark;overflow-wrap:anywhere}
+body.light{--bg:#f4f7fe;--box:white;--up:#e6efff;--ink:#122345;--mut:#485e7c;--line:#d3dff4;--blue:#184eaf;color-scheme:light}
+header,nav,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{padding:16px 18px 10px;font-weight:750;font-size:19px}header span{margin-left:auto;color:var(--blue);font-size:12px}
+main{padding:0 16px 110px}section{animation:slide .22s} @keyframes slide{from{opacity:.4;transform:translateY(6px)}}[hidden]{display:none!important}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:720px;background:var(--bg);border-top:1px solid var(--line);gap:0;z-index:4;padding:5px 2px 8px}
+button,input,textarea,select{font:inherit;color:inherit;background:var(--up);border:none;border-radius:14px;padding:12px;min-height:46px;max-width:100%}button{font-weight:600;font-size:14px;cursor:pointer;transition:transform .15s}button:active{transform:scale(.96)}button:disabled{opacity:.5}nav button{flex:1;background:none;color:var(--mut);padding:6px 0;font-size:11px}nav .on{color:var(--blue);background:var(--up)}svg{display:block}nav svg{margin:0 auto 4px;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+h1{font-size:26px;letter-spacing:-.8px;line-height:1.2;margin:18px 0 16px}h2{font-size:18px;margin:0 0 10px}p{margin:7px 0 14px}small,p,label,summary{font-size:14px;color:var(--mut)}small{display:block}summary{padding:8px 0;cursor:pointer}article,details{background:var(--box);border:1px solid var(--line);border-radius:21px;padding:16px;margin:12px 0}
+.hero{background:radial-gradient(ellipse at 90% 10%,#344893,transparent 60%),linear-gradient(145deg,#142849,#10152c);color:white;position:relative;overflow:hidden;padding:21px;border:1px solid #365788}.hero p{color:#c4d7fc}.hero svg{width:110%;margin:-6px -5% -15px}.hero b{color:#76e6ff;font-size:12px;letter-spacing:2px}
+.primary{background:linear-gradient(110deg,#205bd7,#6340ce);color:white}.hero button{background:#f2f8ff;color:#13254f}.full{width:100%}.row>*{flex:1}.row button{flex:1 1 auto}textarea,select,input:not([type=checkbox]){display:block;width:100%;margin:6px 0 12px;outline-color:#4285ff;border:1px solid var(--line);font-size:16px}textarea{resize:vertical;min-height:105px}input[type=checkbox]{width:20px;min-height:22px;vertical-align:middle}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:var(--box);border:1px solid var(--line);padding:16px;text-align:left;font-size:15px;border-radius:18px}.tile strong{display:block;font-size:23px;color:var(--blue);margin-bottom:6px}.tile small{font-weight:400;margin-top:4px;font-size:12px}
+.out{white-space:pre-wrap;user-select:text}.good{color:#33cf81}.bad,.warn{color:#ff818c}.blank,.unknown{color:#f4b548}#crop{position:relative;margin:auto;width:fit-content;touch-action:none}#crop img{display:block;max-height:50vh;max-width:100%;pointer-events:none}#rect{position:absolute;inset:0;border:2px solid #00d9ff;background:#168afa19;pointer-events:none}
+#toast{position:fixed;z-index:10;bottom:90px;left:6%;width:88%;padding:15px;background:#24385d;color:white;border:1px solid #648ed8;border-radius:16px}
+dialog{background:var(--box);color:inherit;border:1px solid var(--line);border-radius:20px;width:min(92%,560px)}dialog::backdrop{background:#020616bc}#payload{overflow:auto;max-height:38vh;font-size:14px}
+progress{width:100%;accent-color:#4285ff}.msg{white-space:pre-wrap;margin:9px 0;padding:14px;background:var(--box);border-radius:18px}.mine{background:var(--up);margin-left:10%}.num{font-size:30px;color:var(--blue)}.tools button{font-size:13px;padding:9px;min-height:41px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<header><svg width="37" height="34" viewBox="20 22 68 55"><path fill="#4285ff" d="M23 65 48 34 57 47 44 63 39 55Z"/><path fill="#00cdeb" d="M41 73 66 39 85 66 66 55Z"/><path fill="currentColor" d="M59 26 61 32 67 34 61 36 59 42 57 36 51 34 57 32Z"/></svg>Тэнгэр AI<span id="status"></span></header>
+<main>
+<section id="home">
+<article class="hero"><b>ХИЧЭЭЛИЙН ТУСЛАХ</b><h1>Өнөөдөр юу<br>давтах вэ?</h1>
+<svg viewBox="0 0 340 92"><defs><linearGradient id="ridge"><stop stop-color="#00d9ff"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><circle cx="264" cy="30" r="24" fill="#bddeff"/><path d="M0 77 76 34 124 63 195 19 234 47 273 25 340 70V92H0Z" fill="#3252a2"/><path d="M0 73 75 53 108 68 183 37 220 59 264 43 340 69V92H0Z" fill="#192b56"/><path d="M0 74Q100 104 212 60T340 68" fill="none" stroke="url(#ridge)" stroke-width="2"/></svg>
+<p>Зургаас монгол бичвэр таньж, сонгосон хариултаа шалгаарай.</p>
+<button class="full" onclick="pick()">＋　Зураг, файл оруулах</button></article>
+<div class="grid"><button class="tile" onclick="go('study')"><strong>✓</strong>Тест шалгах<small>Түлхүүр эсвэл AI</small></button><button class="tile" onclick="go('chat')"><strong>✧</strong>AI-аас асуух<small>Монгол хэлээр</small></button><button class="tile" onclick="go('settings');el('float').scrollIntoView()"><strong>◎</strong>Дэлгэц унших<small>Хөвөгч туслах</small></button><button class="tile" onclick="go('study');el('calc').open=true;el('calc').scrollIntoView()"><strong>∑</strong>Тооцоолуур<small>Офлайн бодолт</small></button></div>
+<article id="today"></article></section>
+<section hidden id="study"><h1>Хичээл</h1>
+<div class="row"><button onclick="pick()">Зураг, файл</button><button onclick="cmd('camera')">Камер</button><button onclick="sample()">Жишээ тест</button></div>
+<article hidden id="photo"><h2>Унших хэсгээ сонгоно уу</h2><p>Зураг дээр хуруугаа чирж хүрээлнэ. Зураг утсанд үлдэнэ.</p><div id="crop"><img alt="Сонгосон зураг" id="pic"><div id="rect"></div></div>
+<div id="pdf" hidden class="row"><button onclick="cmd('page',page-2)">Өмнөх</button><span id="pageNo"></span><button onclick="cmd('page',page)">Дараах</button></div>
+<label><input id="dark" type="checkbox"> Бараан дэвсгэртэй зураг</label><br><label><input type="checkbox" id="mixed" checked> Монгол + англи үсэг таних</label>
+<div class="row"><button onclick="resetCrop()">Бүтнээр</button><button onclick="cmd('turn')">90° эргүүлэх</button><button onclick="clearPic()">Хаах</button><button class="primary" id="scan" onclick="scan()">Бичвэр таних</button></div></article>
+<details hidden id="origin"><summary>Танигдсан эх бичвэр</summary><div class="out" id="raw"></div></details>
+<label><input type="checkbox" id="append"> Дараагийн хуудсыг залгах</label>
+<textarea id="source" rows="7" placeholder="Энд асуултаа бичих эсвэл хуулна уу.&#10;1. Асуулт&#10;A. Сонголт&#10;✓ B. Миний сонголт"></textarea>
+<small id="hint">Ө, Ү, Ё, тоо, сонголтын тэмдэг болон үгүйсгэсэн утгыг нягтлаарай.</small>
+<div class="row"><button class="primary" onclick="parse()">Асуулт ялгах</button><button onclick="wipe()">Цэвэрлэх</button></div>
+<div id="review"></div>
+<article><h2>AI тайлбар</h2><select id="mode"><option>Зөв, бурууг шалгах</option><option>Шууд хариулт</option><option>Дэлгэрэнгүй тайлбар</option><option>Бодолт ба шалгалт</option><option>Багшийн горим — эхлээд зөвхөн сэжүүр өг</option><option>Хураангуй гаргах</option><option>Монгол хэл рүү орчуулах</option><option>Дадлагын тест зохиох</option></select>
+<div id="practice" hidden><input id="amount" type="number" value="5" min="1" max="100"><select id="level"><option>Амархан</option><option>Дунд</option><option>Хүнд</option><option>Их сургуулийн түвшин</option><option>Холимог</option></select></div>
+<button class="primary full" onclick="studyAI()">Илгээх бичвэрийг хянах →</button><small>AI-ийн дүгнэлт оноонд орохгүй.</small></article>
+<details id="calc"><summary>Тооцоолуур · Нягтлан бодох бүртгэл</summary><select id="formula"><option>Илэрхийлэл</option><option>Өмч = Хөрөнгө − Өр төлбөр</option><option>Тэнцэл = Дебет − Кредит</option><option>Жилийн элэгдэл = (Өртөг − Үлдэх өртөг) / Жил</option></select><input id="expr" placeholder="120000 × 15%"><button onclick="compute()">Бодох</button><p id="sum"></p></details>
+<details id="deck"><summary>Давтах картууд</summary><input id="front" placeholder="Асуулт"><textarea id="answer" placeholder="Хариулт"></textarea><button onclick="card()">Карт нэмэх</button><div id="cards"></div></details>
+</section>
+<section id="chat" hidden><h1>AI чат</h1><div class="row"><button onclick="newChat()">＋ Шинэ чат</button><button onclick="pick()">Файл унших</button><button onclick="cmd('quiet')">Дууг зогсоох</button></div>
+<details><summary>Хадгалсан яриа</summary><input id="search" placeholder="Чатаас хайх" oninput="hist()"><div id="threads"></div></details>
+<div id="messages"></div><div id="loading" hidden><progress></progress>Хариу хүлээж байна… <button onclick="cancelAI()">Зогсоох</button></div>
+<textarea id="prompt" placeholder="Монгол хэлээр асуугаарай…"></textarea><div class="row"><button onclick="cmd('voice')">🎙 Диктовк</button><button class="primary" onclick="prepare(val('prompt'))">Хянаж илгээх →</button></div>
+<small>Дуу танихад утасны яриа таних үйлчилгээ ашиглагдана. Сүлжээ шаардаж болно.</small></section>
+<section id="stats" hidden><h1>Статистик</h1><button onclick="exportReport()">Дүнг PDF болгох</button><div id="report"></div></section>
+<section id="settings" hidden><h1>Тохиргоо</h1>
+<article id="float"><h2>Хөвөгч туслах</h2><p>Бусад аппын дээр харуулах эрх өгөөд дахин асаана. Дадлагын тестээ нээгээд товчийг дарж дэлгэцээ нэг удаа уншуулна. Хамгаалалттай дэлгэц дээр ажиллахгүй.</p>
+<div class="row"><button class="primary" onclick="cmd('bubble')">Асаах</button><button class="warn" onclick="stopAll()">Бүгдийг зогсоох</button></div></article>
+<article><h2>AI холболт</h2><select id="who" onchange="provider()"><option value="off">Офлайн</option><option value="cloud">OpenRouter · Үнэгүй</option><option value="pc">Компьютер · Ollama</option></select>
+<div id="connection" hidden><div id="pc" hidden><input id="host" placeholder="192.168.1.5:8743"><input id="pin" placeholder="Сертификатын SHA-256 (Base64)"></div>
+<label>Загварын нэр<input id="model" spellcheck="false"></label><input type="password" autocomplete="off" id="token" placeholder="Шинэ түлхүүр"><button onclick="saveKey()">Холболт хадгалах</button> <button onclick="prepare('Сайн уу? Холболтын шалгалт. Зөвхөн мэндэлнэ үү.',true)">Шалгах</button>
+<p>Түлхүүрээ зөвхөн энд оруулна. Өмнөх түлхүүрээ ашиглах бол хоосон үлдээнэ.</p></div>
+<button onclick="cmd('erase')">Түлхүүрүүд устгах</button></article>
+<article><h2>Хувийн тохиргоо</h2><label><input type="checkbox" id="light"> Цайвар өнгө</label><br><label><input type="checkbox" id="keep"> Чат, тестийн дүнг утсанд хадгалах</label><p>Өмнө хадгалсан мэдээллийг тусад нь устгана.</p><input id="subject" placeholder="Хичээлийн нэр"><label><input id="remember" type="checkbox"> Дараах мэдээллийг AI-д хавсаргах</label><textarea id="memo" placeholder="Мэргэжил, сурах арга барил…"></textarea><button onclick="savePrefs()">Хадгалах</button> <button class="warn" onclick="eraseAll()">Бүх өгөгдөл устгах</button></article></section>
+</main><nav></nav><div hidden role="status" id="toast"></div>
+<dialog id="confirm"><h2 id="dest"></h2><p>Доорх бичвэрийг сонгосон үйлчилгээнд илгээнэ. Зураг хавсаргахгүй.</p><div class="out" id="payload"></div><div class="row"><button onclick="el('confirm').close()">Болих</button><button class="primary" onclick="send()">Илгээх</button></div></dialog>
+<script src="core.js"></script><script src="app.js"></script><script src="chat.js"></script></html>

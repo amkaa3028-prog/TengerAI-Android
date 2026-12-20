@@ -1,0 +1,18 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+ <uses-permission android:name="android.permission.INTERNET"/>
+ <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+ <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+ <queries><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent></queries>
+ <application android:allowBackup="false" android:label="Тэнгэр AI" android:icon="@mipmap/sky" android:theme="@style/Sky" android:usesCleartextTraffic="false" android:hardwareAccelerated="true">
+ <provider android:name=".Photo" android:authorities="mn.tenger.ai.camera" android:exported="false" android:grantUriPermissions="true"/>
+ <activity android:name=".Main" android:windowSoftInputMode="adjustResize" android:launchMode="singleTask" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize" android:exported="true">
+ <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>
+ <activity android:name=".Ask" android:taskAffinity="mn.tenger.ai.once" android:excludeFromRecents="true" android:exported="false" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+ <service android:name=".Shot" android:exported="false" android:foregroundServiceType="mediaProjection"/>
+ <service android:name=".Bubble" android:exported="false" android:foregroundServiceType="specialUse">
+ <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Хэрэглэгчийн асаасан хөвөгч хичээлийн туслах"/></service>
+ </application>
+</manifest>
